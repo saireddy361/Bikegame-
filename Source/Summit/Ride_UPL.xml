@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root xmlns:android="http://schemas.android.com/apk/res/android">
+<androidManifestUpdates>
+    <addElements tag="application">
+        <service android:name="com.epicgames.unreal.RideListener"
+            android:label="Summit • Apple Music controls"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="false" android:process=":ride_listener">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService"/>
+            </intent-filter>
+        </service>
+    </addElements>
+    <addElements tag="manifest">
+        <queries>
+            <package android:name="com.spotify.music"/>
+            <package android:name="com.apple.android.music"/>
+        </queries>
+    </addElements>
+</androidManifestUpdates>
+<resourceCopies>
+    <copyFile src="$S(PluginDir)/RideListener.java" dst="$S(BuildDir)/src/com/epicgames/unreal/RideListener.java"/>
+    <copyFile src="$S(PluginDir)/RideApple.java" dst="$S(BuildDir)/src/com/epicgames/unreal/RideApple.java"/>
+    <copyFile src="$S(PluginDir)/RideDeck.java" dst="$S(BuildDir)/src/com/epicgames/unreal/RideDeck.java"/>
+    <copyFile src="$S(PluginDir)/RideGlb.java" dst="$S(BuildDir)/src/com/epicgames/unreal/RideGlb.java"/>
+</resourceCopies>
+<gameActivityClassAdditions>
+<insert><![CDATA[
+private volatile RideDeck rideDeck;
+public String ridePoll(){return rideDeck==null?null:rideDeck.messages.poll();}
+public float[] rideMesh(){return rideDeck==null?null:rideDeck.mesh;}
+public void rideMix(float rpm,float gas){
+    runOnUiThread(()->{if(rideDeck!=null)rideDeck.mix(rpm,gas);});
+}
+public void rideMedia(int command){
+    runOnUiThread(()->{if(rideDeck!=null)rideDeck.command(command);});
+}
+public void ridePick(int kind){
+    runOnUiThread(()->{if(rideDeck!=null)rideDeck.pick(kind);});
+}
+]]></insert>
+</gameActivityClassAdditions>
+<gameActivityOnResumeAdditions><insert><![CDATA[
+if(rideDeck==null)rideDeck=new RideDeck(this);
+rideDeck.paused=false;rideDeck.sync();rideDeck.apple.resume();
+]]></insert></gameActivityOnResumeAdditions>
+<gameActivityOnPauseAdditions><insert><![CDATA[
+if(rideDeck!=null){rideDeck.paused=true;rideDeck.sync();rideDeck.apple.suspend();}
+]]></insert></gameActivityOnPauseAdditions>
+<gameActivityOnDestroyAdditions><insert><![CDATA[
+if(rideDeck!=null){rideDeck.close();rideDeck=null;}
+]]></insert></gameActivityOnDestroyAdditions>
+<gameActivityOnActivityResultAdditions>
+<insert><![CDATA[
+if(requestCode>=27100 && requestCode<=27106 && resultCode==RESULT_OK){
+    if(rideDeck==null)rideDeck=new RideDeck(this);
+    rideDeck.result(requestCode-27100,data);
+}
+]]></insert>
+</gameActivityOnActivityResultAdditions>
+</root>

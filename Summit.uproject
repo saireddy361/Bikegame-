@@ -1,0 +1,19 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.9",
+  "Modules": [
+    {
+      "Name": "Summit",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    {"Name":"ProceduralMeshComponent","Enabled":true},
+    {
+      "Name": "Metasound",
+      "Enabled": true
+    }
+  ]
+}
+

@@ -1,0 +1,61 @@
+# Unreal Engine
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+Binaries/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.VC.db
+*.VC.VC.opendb
+*.opensdf
+*.sdf
+*.ipch
+*.suo
+*.user
+*.opensdf
+*.sdf
+*.ipch
+*.suo
+*.user
+*.opensdf
+*.sdf
+*.ipch
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build outputs
+*.apk
+*.aab
+*.ipa
+*.app
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Android
+local.properties
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+*.keystore
+*.jks
+
+# Large files (use Git LFS or Releases)
+*.apk
+*.aab
+*.obb
+*.zip
+*.pak
